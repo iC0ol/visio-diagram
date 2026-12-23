@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visio Diagram"
+  short_description: "Create and verify editable Microsoft Visio diagrams"
+  default_prompt: "Use $visio-diagram to draw an editable Visio diagram from my brief, check the connectors and labels, and export a PDF and PNG."

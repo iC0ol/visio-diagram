@@ -1,0 +1,3 @@
+# Keep distributed skill files byte-identical for runtime evidence hashes.
+* text=auto eol=lf
+skills/** -text whitespace=cr-at-eol

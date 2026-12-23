@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "mode": "native",
+  "theme": "academic-flowchart-light",
+  "output": "out/pipeline.vsdx",
+  "overwrite": false,
+  "publication": {"width_mm": 180, "height_mm": 45, "export_dpi": 600, "raster_extent": "page"},
+  "quality": {"enabled": true, "profile": "publication", "report": "out/pipeline-quality.json"},
+  "hard_constraints": {"require_native_shapes": true, "require_glued_connectors": true},
+  "shapes": [
+    {"id": "source", "kind": "rectangle", "role": "input", "text": "Input data", "x": 1.12, "y": 0.886, "width": 1.62, "height": 0.86, "font_size": 12},
+    {"id": "check", "kind": "rectangle", "role": "process", "text": "Validate records", "x": 3.543, "y": 0.886, "width": 1.8, "height": 0.86, "font_size": 12},
+    {"id": "result", "kind": "rectangle", "role": "output", "text": "Clean dataset", "x": 5.966, "y": 0.886, "width": 1.62, "height": 0.86, "font_size": 12}
+  ],
+  "connectors": [
+    {"id": "read", "from": "source", "from_side": "right", "to": "check", "to_side": "left", "role": "flow", "route": "straight"},
+    {"id": "write", "from": "check", "from_side": "right", "to": "result", "to_side": "left", "role": "flow", "route": "straight"}
+  ],
+  "exports": ["out/pipeline.svg", "out/pipeline.pdf", "out/pipeline.png"]
+}

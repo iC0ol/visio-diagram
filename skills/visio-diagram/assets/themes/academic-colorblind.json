@@ -1,0 +1,51 @@
+{
+  "name": "academic-colorblind",
+  "shape": {
+    "fill": "#FFFFFF",
+    "line": "#4B5563",
+    "font_color": "#111111",
+    "font_size": 9,
+    "font_family": ["Arial", "Helvetica", "Microsoft YaHei UI", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "思源黑体", "SimHei", "黑体", "SimSun", "宋体"],
+    "asian_font_family": ["Microsoft YaHei UI", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "思源黑体", "SimHei", "黑体", "SimSun", "宋体"],
+    "complex_font_family": ["Arial", "Microsoft YaHei UI", "微软雅黑"],
+    "font_style": "regular",
+    "line_width": 0.75,
+    "line_pattern": "solid",
+    "text_margin": 0.07,
+    "align": "center",
+    "vertical_align": "middle",
+    "rounding": 0.04,
+    "shadow": false
+  },
+  "connector": {
+    "line": "#0072B2",
+    "line_width": 0.85,
+    "line_pattern": "solid",
+    "route": "orthogonal",
+    "begin_arrow": 0,
+    "end_arrow": 13,
+    "arrow_size": "small",
+    "font_color": "#222222",
+    "font_size": 8,
+    "font_family": ["Arial", "Helvetica", "Microsoft YaHei UI", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "思源黑体", "SimHei", "黑体", "SimSun", "宋体"],
+    "asian_font_family": ["Microsoft YaHei UI", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", "思源黑体", "SimHei", "黑体", "SimSun", "宋体"],
+    "complex_font_family": ["Arial", "Microsoft YaHei UI", "微软雅黑"],
+    "font_style": "regular"
+  },
+  "connector_roles": {
+    "flow": {"line": "#0072B2", "line_width": 0.85, "line_pattern": "solid", "end_arrow": 13},
+    "dependency": {"line": "#666666", "line_width": 0.65, "line_pattern": "dashed", "end_arrow": 0},
+    "reject": {"line": "#D55E00", "line_width": 0.8, "line_pattern": "solid", "end_arrow": 13},
+    "config": {"line": "#666666", "line_width": 0.6, "line_pattern": "dotted", "end_arrow": 0},
+    "feedback": {"line": "#009E73", "line_width": 0.7, "line_pattern": "dashed", "end_arrow": 13}
+  },
+  "roles": {
+    "input": {"fill": "#E8F3F8", "line": "#0072B2"},
+    "process": {"fill": "#F7F7F7", "line": "#4B5563"},
+    "model": {"fill": "#F2F0F7", "line": "#6A51A3"},
+    "storage": {"fill": "#F3F3F3", "line": "#666666"},
+    "decision": {"fill": "#FFF1E6", "line": "#D55E00"},
+    "output": {"fill": "#EAF6F1", "line": "#009E73"}
+  },
+  "publication": {"min_font_size_pt": 8, "min_line_width_pt": 0.5, "margin_mm": 5, "export_dpi": 600, "raster_extent": "page", "raster_padding_mm": 3}
+}

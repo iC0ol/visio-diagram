@@ -1,0 +1,89 @@
+{
+  "version": 3,
+  "grammars": {
+    "hierarchical_attention_stack": {
+      "version": 1,
+      "parameters": {
+        "page_width_in": 7.0866,
+        "page_height_in": 3.937,
+        "attention_groups": 2
+      },
+      "slots": {
+        "prompt": "string",
+        "prompt_tokens": "list<string>",
+        "history_tokens": "list<string>",
+        "object_encoders": "list<string>",
+        "attention_groups": "list<string>",
+        "actions": "list<string>"
+      },
+      "default_layout": "left prompt lane, center stacked attention, right policy head, bottom action token sequence",
+      "layers": ["tokens", "encoders", "attention", "actions", "connectors"],
+      "connection_rules": [
+        "prompt_panel -> first self-attention layer",
+        "object encoders -> first cross-attention layer",
+        "cross-attention layers -> action tokens",
+        "first cross-attention layer -> policy head"
+      ],
+      "theme_tokens": ["typography", "spacing_scale_mm", "stroke_scale_pt", "corner_radius", "connector_treatment"]
+    },
+    "training_data_algorithm_milestone_matrix": {
+      "version": 1,
+      "parameters": {
+        "page_width_in": 7.0866,
+        "page_height_in": 4.1339
+      },
+      "slots": {
+        "stages": "list<{stage,data,algorithms,milestone,assets}>"
+      },
+      "default_layout": "stage rows with Data, Algorithms, and Milestone columns",
+      "layers": ["column_headers", "row_containers", "data_cells", "algorithm_cells", "milestone_cells", "progress_connectors"],
+      "connection_rules": [
+        "stage -> data -> algorithms -> milestone per row",
+        "stage row n -> stage row n+1 for progression"
+      ],
+      "theme_tokens": ["typography", "spacing_scale_mm", "stroke_scale_pt", "panel_treatment", "image_frame_treatment"]
+    },
+    "remote_sensing_multisource_to_multitask": {
+      "version": 1,
+      "parameters": {
+        "page_width_in": 7.0866,
+        "page_height_in": 3.7402
+      },
+      "slots": {
+        "sources": "list<string>",
+        "preprocessing": "list<string>",
+        "backbone": "string",
+        "adapters": "string",
+        "outputs": "list<{task,asset}>"
+      },
+      "default_layout": "multisource inputs, preprocessing, backbone, adapters, task-specific outputs with optional thumbnails",
+      "layers": ["inputs", "processing", "model", "heads", "outputs", "assets", "trace_connectors"],
+      "connection_rules": [
+        "inputs -> preprocessing -> backbone -> adapters",
+        "adapters -> every output task",
+        "output asset instances inherit the output task identity"
+      ],
+      "theme_tokens": ["typography", "spacing_scale_mm", "stroke_scale_pt", "image_frame_treatment", "colorblind_fallback"]
+    },
+    "vla_horizontal_pipeline": {
+      "version": 1,
+      "parameters": {
+        "page_width_in": 7.0866,
+        "page_height_in": 3.5433
+      },
+      "slots": {
+        "inputs": "list<string>",
+        "backbone": "string",
+        "action_head": "string",
+        "outputs": "list<string>"
+      },
+      "default_layout": "left task/data inputs, token or latent representation, model backbone, action expert, robot/action outputs",
+      "layers": ["inputs", "tokens", "model", "action_head", "outputs", "auxiliary_context"],
+      "connection_rules": [
+        "inputs -> tokens -> backbone -> action_head -> outputs",
+        "auxiliary context -> backbone as config flow"
+      ],
+      "theme_tokens": ["typography", "spacing_scale_mm", "stroke_scale_pt", "connector_treatment"]
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "name": "research-hybrid-systems",
+  "palette": {
+    "background": "#FFFFFF",
+    "ink": "#142033",
+    "muted": "#667085",
+    "input": "#2458A6",
+    "process": "#5A43B5",
+    "model": "#6F3FD7",
+    "output": "#C94A2A",
+    "measured_result": "#1B7F5A",
+    "warning": "#B45F06"
+  },
+  "typography": {
+    "latin": ["Arial", "Helvetica"],
+    "cjk": ["Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "SimSun"],
+    "complex": ["Arial", "Microsoft YaHei UI"],
+    "title_pt": 11,
+    "body_pt": 8.5,
+    "caption_pt": 7.5
+  },
+  "spacing_scale_mm": {
+    "grid": 2,
+    "panel_padding": 5,
+    "row_gap": 4,
+    "column_gap": 8,
+    "inset_gap": 3
+  },
+  "stroke_scale_pt": {
+    "hairline": 0.5,
+    "normal": 0.75,
+    "emphasis": 1.2,
+    "trunk": 1.8
+  },
+  "corner_radius": {
+    "panel": 0.06,
+    "node": 0.04,
+    "token": 0.03
+  },
+  "panel_treatment": {
+    "fill": "#FFFFFF",
+    "header_fill": "#F6F8FC",
+    "separator": "#D6DEEA",
+    "label_style": "compact-bold"
+  },
+  "icon_treatment": {
+    "type": "line",
+    "stroke": "#2458A6",
+    "stroke_pt": 0.75,
+    "frame": "none"
+  },
+  "connector_treatment": {
+    "route": "orthogonal",
+    "arrow_size": "small",
+    "label_background": "#FFFFFF",
+    "bridge": "only-when-needed"
+  },
+  "image_frame_treatment": {
+    "fit": "contain",
+    "border": "#CBD5E1",
+    "border_pt": 0.5,
+    "measured_result_badge": "source-required"
+  },
+  "grayscale_fallback": {
+    "input": "solid",
+    "process": "dashed",
+    "model": "dash_dot",
+    "output": "dotted"
+  },
+  "colorblind_fallback": {
+    "palette": ["#0072B2", "#009E73", "#D55E00", "#CC79A7", "#666666"],
+    "redundant_encoding": ["label", "line_pattern", "icon"]
+  },
+  "shape": {
+    "fill": "#FFFFFF",
+    "line": "#52606D",
+    "font_color": "#142033",
+    "font_size": 8.5,
+    "font_family": ["Arial", "Helvetica", "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "SimSun"],
+    "asian_font_family": ["Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "SimSun"],
+    "complex_font_family": ["Arial", "Microsoft YaHei UI"],
+    "font_style": "regular",
+    "line_width": 0.75,
+    "line_pattern": "solid",
+    "text_margin": 0.07,
+    "align": "center",
+    "vertical_align": "middle",
+    "rounding": 0.04,
+    "shadow": false
+  },
+  "connector": {
+    "line": "#2458A6",
+    "line_width": 0.85,
+    "line_pattern": "solid",
+    "route": "orthogonal",
+    "begin_arrow": 0,
+    "end_arrow": 13,
+    "arrow_size": "small",
+    "font_color": "#142033",
+    "font_size": 7.5,
+    "font_family": ["Arial", "Helvetica", "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "SimSun"],
+    "asian_font_family": ["Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "SimSun"],
+    "complex_font_family": ["Arial", "Microsoft YaHei UI"],
+    "font_style": "regular"
+  },
+  "connector_roles": {
+    "flow": {"line": "#2458A6", "line_width": 0.9, "line_pattern": "solid", "end_arrow": 13},
+    "dependency": {"line": "#667085", "line_width": 0.6, "line_pattern": "dashed", "end_arrow": 0},
+    "reject": {"line": "#D55E00", "line_width": 0.8, "line_pattern": "solid", "end_arrow": 13},
+    "config": {"line": "#667085", "line_width": 0.55, "line_pattern": "dotted", "end_arrow": 0},
+    "feedback": {"line": "#009E73", "line_width": 0.7, "line_pattern": "dashed", "end_arrow": 13}
+  },
+  "roles": {
+    "input": {"fill": "#EEF5FC", "line": "#2458A6"},
+    "process": {"fill": "#F7F4FF", "line": "#5A43B5"},
+    "model": {"fill": "#F2ECFF", "line": "#6F3FD7"},
+    "storage": {"fill": "#F8FAFC", "line": "#667085"},
+    "decision": {"fill": "#FFF7ED", "line": "#B45F06"},
+    "output": {"fill": "#FFF3EF", "line": "#C94A2A"}
+  },
+  "publication": {
+    "min_font_size_pt": 8,
+    "min_line_width_pt": 0.5,
+    "margin_mm": 5,
+    "export_dpi": 600,
+    "raster_extent": "page",
+    "raster_padding_mm": 3
+  }
+}
