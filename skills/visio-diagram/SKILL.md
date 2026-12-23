@@ -1,6 +1,8 @@
 ---
 name: visio-diagram
 description: Create, rebuild, check and export editable Microsoft Visio diagrams (.vsdx) on Windows. Use for Visio flowcharts, scientific figures, architecture diagrams, reference redraws, native shapes and routed connectors. 适用于 Visio 可编辑流程图、论文架构图、参考图重绘、连线检查与导出。
+metadata:
+  version: "5.3.1"
 ---
 
 # Visio Diagram

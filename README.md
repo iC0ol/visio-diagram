@@ -1,22 +1,52 @@
-# Visio Diagram · v5.3.0
+# Visio Diagram · v5.3.1
 
-用 Codex 在 Windows 桌面上生成可编辑的 Microsoft Visio 图件。输入可以是文字需求、结构化 JSON 或参考图。输出包括 VSDX、选定的导出格式和可追溯的质量报告。
+用 Codex 把文字需求、结构化 JSON 或参考图转为可编辑的 Microsoft Visio 图件。保留原生图形、文字、组合与连接线，交付 VSDX、源文件、指定的导出格式和质量报告。
 
-[智能体入口](skills/visio-diagram/SKILL.md) · [可运行示例](skills/visio-diagram/assets/examples/pipeline.json) · [规格说明](skills/visio-diagram/references/diagram-spec-v2.md) · [验收规则](skills/visio-diagram/references/publication-qa.md)
+**[下载 v5.3.1 技能包](https://github.com/iC0ol/visio-diagram/releases/download/v5.3.1/visio-diagram-v5.3.1.zip)** · [发布说明](https://github.com/iC0ol/visio-diagram/releases/tag/v5.3.1) · [智能体入口](skills/visio-diagram/SKILL.md) · [可运行示例](skills/visio-diagram/assets/examples/pipeline.json) · [规格说明](skills/visio-diagram/references/diagram-spec-v2.md) · [验收规则](skills/visio-diagram/references/publication-qa.md)
 
-## 快速开始
+在新会话中可以这样使用。
 
-需要 Windows、桌面版 Microsoft Visio、Windows PowerShell 5.1 或 PowerShell 7，以及 Python 3.10 以上版本。以下命令在仓库根目录执行。使用一个能安装依赖的 Python 环境。
+> 用 $visio-diagram 把数据采集、异常检查、清洗、归档画成流程图。检查不通过时返回采集。交付可编辑的 VSDX、PDF 和源 JSON，检查回路线是否穿过文字。
+
+## 安装为 Codex 技能
+
+准备 Windows、桌面版 Microsoft Visio、Windows PowerShell 5.1 或 PowerShell 7，以及可安装依赖的 Python 3.10 或更高版本。论文 PDF 导出还需要 Microsoft Edge 与 Poppler 的 `pdftoppm`。
+
+1. 下载上方的 `visio-diagram-v5.3.1.zip`，解压后在能看到 `visio-diagram` 文件夹的位置打开 PowerShell。如果使用 Git 克隆，直接在仓库根目录打开 PowerShell。
+2. 运行下面的首次安装命令。升级时先将已有的 `visio-diagram` 目录移至 `skills` 以外的备份位置，保留自定义文件。目录中已有同名技能时命令会停止。
 
 ```powershell
-$skill = (Resolve-Path '.\skills\visio-diagram').Path
-$env:PYTHON = (Get-Command python.exe).Source
-& $env:PYTHON -m pip install -r "$skill\requirements.txt"
-$entry = Join-Path $skill 'scripts\visio.ps1'
-powershell.exe -NoProfile -File $entry -HealthCheck
+$source = if (Test-Path -LiteralPath '.\skills\visio-diagram\SKILL.md') {
+    (Resolve-Path '.\skills\visio-diagram').Path
+} else {
+    (Resolve-Path '.\visio-diagram' -ErrorAction Stop).Path
+}
+if (!(Test-Path -LiteralPath "$source\SKILL.md")) { throw '未找到 SKILL.md，请检查解压位置' }
+$codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
+$skills = Join-Path $codexHome 'skills'
+$skill = Join-Path $skills 'visio-diagram'
+if (Test-Path -LiteralPath $skill) { throw '已有同名技能，请先移出并备份' }
+New-Item -ItemType Directory -Path $skills -Force -ErrorAction Stop | Out-Null
+Copy-Item -LiteralPath $source -Destination $skill -Recurse -ErrorAction Stop
 ```
 
-将示例复制到独立工作目录。示例在 180 × 45 mm 页面上绘制三个原生节点和两条连接线。
+3. 在同一窗口安装 [Python 依赖](skills/visio-diagram/requirements.txt)，确认 `SKILL.md` 显示 `5.3.1`，再运行 Visio 健康检查。如果只想试用仓库代码，可跳过复制，在仓库根目录先执行 `$skill = (Resolve-Path '.\skills\visio-diagram').Path`。
+
+```powershell
+Select-String -Path "$skill\SKILL.md" -Pattern 'version:'
+$env:PYTHON = (Get-Command python.exe -ErrorAction Stop).Source
+& $env:PYTHON -m pip install -r "$skill\requirements.txt"
+if ($LASTEXITCODE -ne 0) { throw 'Python 依赖安装失败' }
+$entry = Join-Path $skill 'scripts\visio.ps1'
+powershell.exe -NoProfile -File $entry -HealthCheck
+if ($LASTEXITCODE -ne 0) { throw '请检查桌面版 Visio 及其激活状态' }
+```
+
+4. 重新启动 Codex，在新会话中输入 `$visio-diagram`。若使用自定义 Python 环境，请让启动 Codex 的环境也能找到相同的解释器。
+
+## 跑通第一张图
+
+继续使用上面的 PowerShell 窗口，在可写目录中运行。示例在 180 × 45 mm 页面上绘制三个原生节点和两条连接线。每次创建独立工作目录，避免覆盖已有图件。
 
 ```powershell
 $job = New-Item -ItemType Directory -Path (Join-Path $PWD ("demo-" + [guid]::NewGuid().ToString("N")))
@@ -25,48 +55,40 @@ Copy-Item -LiteralPath "$skill\assets\examples\pipeline.json" -Destination $spec
 powershell.exe -NoProfile -File $entry -SpecPath $spec -ValidateOnly -Summary
 if ($LASTEXITCODE -ne 0) { throw '请先处理校验错误' }
 powershell.exe -NoProfile -File $entry -SpecPath $spec -Summary
+if ($LASTEXITCODE -ne 0) { throw '请检查错误输出与质量报告' }
+Get-ChildItem -LiteralPath (Join-Path $job.FullName 'out')
 ```
 
-在工作目录的 `out` 下查看输出。若要使用 SVG 生成论文 PDF，请先准备 Edge 和 Poppler 的 `pdftoppm`，在校验与绘图命令中都加入 `-PublicationPdf`。需要时用 `VISIO_EDGE` 和 `VISIO_POPPLER` 指定程序的绝对路径。此模式下 `*-publication.pdf` 是待复核的交付文件，原生 PDF 用于对照。
+在 `out` 下打开 `pipeline.vsdx`、`pipeline.png`、`pipeline.svg`、`pipeline.pdf` 和 `pipeline-quality.json`。生成论文 PDF 时，在校验和绘图命令中都加入 `-PublicationPdf`。需要时用 `VISIO_EDGE` 与 `VISIO_POPPLER` 指定可执行程序的绝对路径。此模式下 `*-publication.pdf` 是待复核的交付文件，原生 PDF 用于对照。
 
-## 安装为 Codex 技能
+## 选用合适的绘图方式
 
-将 [skills/visio-diagram](skills/visio-diagram) 整个文件夹复制到 Codex 的技能目录。以下命令适用于首次安装。已有版本请先单独备份，以免覆盖自定义内容。
-
-```powershell
-$codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$skills = Join-Path $codexHome 'skills'
-$target = Join-Path $skills 'visio-diagram'
-if (Test-Path -LiteralPath $target) { throw '已有同名技能，请先备份' }
-New-Item -ItemType Directory -Path $skills -Force | Out-Null
-Copy-Item -LiteralPath $skill -Destination $target -Recurse
-```
-
-在新会话中可以这样使用。
-
-> 用 $visio-diagram 把数据采集、异常检查、清洗、归档画成流程图。检查不通过时返回采集。交付可编辑的 VSDX、PDF 和源 JSON，检查回路线是否穿过文字。
-
-## 适用范围
-
-| 任务 | 选择与限制 |
+| 任务 | 方式和边界 |
 | --- | --- |
 | 流程图、架构图、算法图 | 用 `native` 保留原生文字、图形、组合和连接线。 |
-| 含图标、照片或实验结果的图 | 用 `hybrid` 记录素材来源和分辨率。导入图片可以整体替换，内部元素的可编辑性取决于素材格式。 |
-| 参考图重绘 | 用 `reference-rebuild` 对照独立标注的结构、端点与几何关系，另行检查像素差异和文字。 |
-| 已有图件 | 使用副本。任意历史图件的局部修改需要检查原有对象和连接关系。原生公式与 MathType OLE 分别验证。 |
-| 论文交付 | 按最终尺寸审阅文字、连线和版面。复杂三维投影需逐图核验。 |
+| 含图标、照片或实验结果的图 | 用 `hybrid` 记录[素材来源和分辨率](skills/visio-diagram/references/asset-pipeline.md)。图片可整体替换，内部可编辑性取决于素材格式。 |
+| 参考图重绘 | 用 `reference-rebuild` 对照独立标注的结构、端点与几何关系。缺少独立证据时只能标为未核验草稿。 |
+| 已有图件 | 先复制原件，再检查对象、分组和连接关系。原生富文本公式与 MathType OLE 分别验证。 |
+| 论文交付 | 按最终尺寸审阅文字、箭头与版面。复杂三维投影需逐图核验。 |
 
-## 执行与验收
+## 智能体如何判断任务是否完成
 
-`scripts/visio.ps1` 统一管理 Visio 生命周期和导出。`scripts/visio_core/` 负责规格编译、输出路径检查、组件布局、布线和质量判定。`scripts/visio/` 存放 PowerShell 的原生绘图、样式及检查函数。已有 Python 调用方仍可导入 `visio_publication`。
+`-ValidateOnly` 校验规格和素材并写入编译与审计文件，无需打开 Visio。`-Summary` 在成功或完成质量检查时输出一个 JSON 对象。先读退出码，再读 `quality_status`、`issue_codes` 和 `next_step`。
 
-`-Summary` 返回单个 JSON 对象。退出码 1 表示输入、环境或工具错误，退出码 2 表示质量检查失败。退出码 0 时继续看 `quality_status` 和 `next_step`。静态校验会写入编译及审计中间文件。正式导出后的 `visual_review_required` 表示仍需独立复核。只有当前文件通过自动检查和绑定文件哈希的独立复核，才可报告 `publication_pass`。
+| 结果 | 应做的事 |
+| --- | --- |
+| 退出码 1 | 查标准错误中的阶段、对象和原因，修正输入、环境或工具。 |
+| 退出码 2 | 查质量报告和素材审计，修正源规格，在新目录重跑。 |
+| 退出码 0 | 继续检查状态。`technical_pass` 表示技术检查通过，`visual_review_required` 表示需独立复核。 |
+| `publication_pass` | 仅在自动检查通过且独立复核与当前文件哈希匹配时报告论文验收通过。 |
 
-在具备 Visio、Edge 和 Poppler 的桌面环境运行随包测试。此命令要求 Visio 可用，避免跳过真实绘图测试。
+## 代码结构与验证
+
+[PowerShell 入口](skills/visio-diagram/scripts/visio.ps1)管理 Visio 生命周期和导出。[原生绘图模块](skills/visio-diagram/scripts/visio/)负责样式、形状、连接和检查。[Python 核心](skills/visio-diagram/scripts/visio_core/)负责规格编译、输出路径保护、布局、布线及质量判定。已有 Python 调用方仍可导入 `visio_publication`。
+
+v5.3.1 随包提供 95 项测试。具备 Visio、Edge 和 Poppler 的桌面环境可以在上面的窗口执行完整随包回归。独立的参考图几何测量工具还需要 NumPy 和 SciPy。运行记录可能包含本机路径，分享图件前请检查交付目录。
 
 ```powershell
 $env:VISIO_E2E_REQUIRED = '1'
 & $env:PYTHON "$skill\tests\run_suite.py" --suite package
 ```
-
-独立的参考图几何测量工具额外依赖 NumPy 和 SciPy。运行记录可能包含本机路径，分享图件前请检查交付目录。

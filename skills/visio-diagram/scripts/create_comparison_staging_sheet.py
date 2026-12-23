@@ -327,7 +327,7 @@ def save_metadata(
 ) -> None:
     payload = {
         "schema_version": 3,
-        "purpose": "Actual drawing-content-scale comparison of the trusted source, optional v5.1 baseline, and current native Visio render.",
+        "purpose": "Actual drawing-content-scale comparison of the trusted source, optional baseline, and current native Visio render.",
         "target_width_mm": target_width_mm,
         "columns": [
             {
@@ -365,7 +365,7 @@ def save_metadata(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--reference", required=True, type=Path)
-    parser.add_argument("--baseline", type=Path, help="optional actual v5.1 baseline PNG")
+    parser.add_argument("--baseline", type=Path, help="optional baseline PNG for comparison")
     parser.add_argument("--current", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path, help="drawing-content-scale overview PNG")
     parser.add_argument("--local-output", required=True, type=Path, help="per-image local comparison PNG")
