@@ -1,12 +1,20 @@
-# Visio Diagram · v5.3.1
+# Visio Diagram
 
-用 Codex 把文字需求、结构化 JSON 或参考图转为可编辑的 Microsoft Visio 图件。保留原生图形、文字、组合与连接线，交付 VSDX、源文件、指定的导出格式和质量报告。
+**中文** · [English](README.en.md)　 [![GitHub release](https://img.shields.io/github/v/release/iC0ol/visio-diagram?color=2259a6)](https://github.com/iC0ol/visio-diagram/releases/latest) [![Release downloads](https://img.shields.io/github/downloads/iC0ol/visio-diagram/total?label=downloads&color=137769)](https://github.com/iC0ol/visio-diagram/releases)
 
-**[下载 v5.3.1 技能包](https://github.com/iC0ol/visio-diagram/releases/download/v5.3.1/visio-diagram-v5.3.1.zip)** · [发布说明](https://github.com/iC0ol/visio-diagram/releases/tag/v5.3.1) · [智能体入口](skills/visio-diagram/SKILL.md) · [可运行示例](skills/visio-diagram/assets/examples/pipeline.json) · [规格说明](skills/visio-diagram/references/diagram-spec-v2.md) · [验收规则](skills/visio-diagram/references/publication-qa.md)
+用 Codex 把文字、JSON 或参考图画成可编辑的 Visio 图。打开 `.vsdx` 就能改文字、移动图形、调整连接线，也可以导出 SVG、PDF 和 PNG。
 
-在新会话中可以这样使用。
+**[下载 v5.3.1 技能包](https://github.com/iC0ol/visio-diagram/releases/download/v5.3.1/visio-diagram-v5.3.1.zip)** · [下载可编辑的示例图](docs/examples/policy.vsdx?raw=1) · [查看示例 JSON](docs/examples/policy.json) · [发布说明](https://github.com/iC0ol/visio-diagram/releases/tag/v5.3.1)
 
-> 用 $visio-diagram 把数据采集、异常检查、清洗、归档画成流程图。检查不通过时返回采集。交付可编辑的 VSDX、PDF 和源 JSON，检查回路线是否穿过文字。
+![机器人策略网络中，策略头上下移动，输入与输出连接线跟随移动](docs/examples/policy.gif)
+
+图中有 7 个原生图形和 6 条连接线。用桌面版 Visio 打开[示例图](docs/examples/policy.vsdx?raw=1)，拖动 **Policy head**，试试两侧的箭头是否跟着移动。动图由 Visio 在不同节点位置导出的画面组成。
+
+## 在 Codex 中描述你要的图
+
+安装后，在新会话中试试这段提示词。要复现动图中的布局，请使用[对应的 JSON](docs/examples/policy.json)。
+
+> 用 `$visio-diagram` 画一张从左到右的机器人策略网络图。上路是 RGB 图像和 CNN 编码器，下路是关节状态和状态 MLP。两路特征融合后送入策略头，最后输出动作。图中用英文标注，让箭头吸附在节点上。交付 VSDX、PNG 和源 JSON。
 
 ## 安装为 Codex 技能
 
@@ -46,6 +54,8 @@ if ($LASTEXITCODE -ne 0) { throw '请检查桌面版 Visio 及其激活状态' }
 
 ## 跑通第一张图
 
+![内置示例从输入数据到记录校验，再到清洗后的数据集](docs/examples/pipeline.png)
+
 继续使用上面的 PowerShell 窗口，在可写目录中运行。示例在 180 × 45 mm 页面上绘制三个原生节点和两条连接线。每次创建独立工作目录，避免覆盖已有图件。
 
 ```powershell
@@ -60,6 +70,21 @@ Get-ChildItem -LiteralPath (Join-Path $job.FullName 'out')
 ```
 
 在 `out` 下打开 `pipeline.vsdx`、`pipeline.png`、`pipeline.svg`、`pipeline.pdf` 和 `pipeline-quality.json`。生成论文 PDF 时，在校验和绘图命令中都加入 `-PublicationPdf`。需要时用 `VISIO_EDGE` 与 `VISIO_POPPLER` 指定可执行程序的绝对路径。此模式下 `*-publication.pdf` 是待复核的交付文件，原生 PDF 用于对照。
+
+### 复现机器人策略网络图
+
+在克隆的仓库根目录打开 PowerShell，先按上面第 3 步设置 Python 和绘图入口。以下命令把[网络图规格](docs/examples/policy.json)复制到新目录，再生成静态图。要观察连线跟随效果，请在 Visio 中拖动节点。
+
+```powershell
+$job = New-Item -ItemType Directory -Path (Join-Path $PWD ("demo-" + [guid]::NewGuid().ToString("N")))
+$spec = Join-Path $job.FullName 'policy.json'
+Copy-Item -LiteralPath './docs/examples/policy.json' -Destination $spec
+powershell.exe -NoProfile -File $entry -SpecPath $spec -ValidateOnly -Summary
+if ($LASTEXITCODE -ne 0) { throw '请先处理校验错误' }
+powershell.exe -NoProfile -File $entry -SpecPath $spec -Summary
+if ($LASTEXITCODE -ne 0) { throw '请检查错误输出与质量报告' }
+Get-ChildItem -LiteralPath (Join-Path $job.FullName 'out')
+```
 
 ## 选用合适的绘图方式
 
@@ -92,3 +117,5 @@ v5.3.1 随包提供 95 项测试。具备 Visio、Edge 和 Poppler 的桌面环�
 $env:VISIO_E2E_REQUIRED = '1'
 & $env:PYTHON "$skill\tests\run_suite.py" --suite package
 ```
+
+[智能体入口](skills/visio-diagram/SKILL.md) · [内置示例](skills/visio-diagram/assets/examples/pipeline.json) · [规格说明](skills/visio-diagram/references/diagram-spec-v2.md) · [验收规则](skills/visio-diagram/references/publication-qa.md)

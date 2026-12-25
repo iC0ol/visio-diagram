@@ -1,0 +1,222 @@
+{
+  "version": 2,
+  "mode": "native",
+  "theme": "academic-architecture-light",
+  "output": "out/policy.vsdx",
+  "overwrite": false,
+  "publication": {
+    "width_mm": 206.76,
+    "height_mm": 60.96,
+    "export_dpi": 600,
+    "raster_extent": "page"
+  },
+  "quality": {
+    "enabled": true,
+    "profile": "publication",
+    "report": "out/policy-quality.json"
+  },
+  "hard_constraints": {
+    "require_native_shapes": true,
+    "require_glued_connectors": true
+  },
+  "shapes": [
+    {
+      "id": "rgb",
+      "kind": "rounded_rectangle",
+      "text": "RGB image",
+      "x": 0.9,
+      "y": 1.68,
+      "width": 1.32,
+      "height": 0.68,
+      "fill": "#F1F6FF",
+      "line": "#4972BD",
+      "font_color": "#1F407A",
+      "font_size": 10.5,
+      "font_style": "bold",
+      "rounding": 0.09,
+      "line_width": 1,
+      "text_margin": 0.035
+    },
+    {
+      "id": "joints",
+      "kind": "rounded_rectangle",
+      "text": "Joint state",
+      "x": 0.9,
+      "y": 0.72,
+      "width": 1.32,
+      "height": 0.68,
+      "fill": "#E3F5F1",
+      "line": "#26877C",
+      "font_color": "#0B5148",
+      "font_size": 10.5,
+      "font_style": "bold",
+      "rounding": 0.09,
+      "line_width": 1,
+      "text_margin": 0.035
+    },
+    {
+      "id": "vision",
+      "kind": "rounded_rectangle",
+      "text": "CNN encoder",
+      "x": 2.72,
+      "y": 1.68,
+      "width": 1.43,
+      "height": 0.68,
+      "fill": "#F1F6FF",
+      "line": "#4972BD",
+      "font_color": "#1F407A",
+      "font_size": 10.5,
+      "font_style": "bold",
+      "rounding": 0.09,
+      "line_width": 1,
+      "text_margin": 0.035
+    },
+    {
+      "id": "state",
+      "kind": "rounded_rectangle",
+      "text": "State MLP",
+      "x": 2.72,
+      "y": 0.72,
+      "width": 1.43,
+      "height": 0.68,
+      "fill": "#E3F5F1",
+      "line": "#26877C",
+      "font_color": "#0B5148",
+      "font_size": 10.5,
+      "font_style": "bold",
+      "rounding": 0.09,
+      "line_width": 1,
+      "text_margin": 0.035
+    },
+    {
+      "id": "fusion",
+      "kind": "rounded_rectangle",
+      "text": "Feature\nfusion",
+      "x": 4.49,
+      "y": 1.2,
+      "width": 1.16,
+      "height": 1.64,
+      "fill": "#233854",
+      "line": "#233854",
+      "font_color": "#FFFFFF",
+      "font_size": 10.5,
+      "font_style": "bold",
+      "rounding": 0.09,
+      "line_width": 1,
+      "text_margin": 0.035
+    },
+    {
+      "id": "policy",
+      "kind": "rounded_rectangle",
+      "text": "Policy\nhead",
+      "x": 6.02,
+      "y": 1.2,
+      "width": 1.05,
+      "height": 0.88,
+      "fill": "#FFF3DB",
+      "line": "#C2812D",
+      "font_color": "#734609",
+      "font_size": 10.5,
+      "font_style": "bold",
+      "rounding": 0.09,
+      "line_width": 1,
+      "text_margin": 0.035
+    },
+    {
+      "id": "action",
+      "kind": "ellipse",
+      "text": "Action",
+      "x": 7.42,
+      "y": 1.2,
+      "width": 0.96,
+      "height": 0.72,
+      "fill": "#FFF3DB",
+      "line": "#C2812D",
+      "font_color": "#734609",
+      "font_size": 10.5,
+      "font_style": "bold",
+      "rounding": 0.09,
+      "line_width": 1,
+      "text_margin": 0.035
+    }
+  ],
+  "connectors": [
+    {
+      "id": "rgb_vision",
+      "from": "rgb",
+      "from_side": "right",
+      "to": "vision",
+      "to_side": "left",
+      "role": "flow",
+      "route": "straight",
+      "line": "#465D76",
+      "line_width": 1.05
+    },
+    {
+      "id": "joints_state",
+      "from": "joints",
+      "from_side": "right",
+      "to": "state",
+      "to_side": "left",
+      "role": "flow",
+      "route": "straight",
+      "line": "#465D76",
+      "line_width": 1.05
+    },
+    {
+      "id": "vision_fusion",
+      "from": "vision",
+      "from_side": "right",
+      "to": "fusion",
+      "to_anchor": {
+        "x": 0,
+        "y": 0.792683
+      },
+      "role": "flow",
+      "route": "straight",
+      "line": "#465D76",
+      "line_width": 1.05
+    },
+    {
+      "id": "state_fusion",
+      "from": "state",
+      "from_side": "right",
+      "to": "fusion",
+      "to_anchor": {
+        "x": 0,
+        "y": 0.207317
+      },
+      "role": "flow",
+      "route": "straight",
+      "line": "#465D76",
+      "line_width": 1.05
+    },
+    {
+      "id": "fusion_policy",
+      "from": "fusion",
+      "from_side": "right",
+      "to": "policy",
+      "to_side": "left",
+      "role": "flow",
+      "route": "straight",
+      "line": "#465D76",
+      "line_width": 1.05
+    },
+    {
+      "id": "policy_action",
+      "from": "policy",
+      "from_side": "right",
+      "to": "action",
+      "to_side": "left",
+      "role": "flow",
+      "route": "straight",
+      "line": "#465D76",
+      "line_width": 1.05
+    }
+  ],
+  "exports": [
+    "out/policy.svg",
+    "out/policy.pdf",
+    "out/policy.png"
+  ]
+}
